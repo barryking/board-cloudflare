@@ -55,6 +55,8 @@ export default defineConfig([
       'sync-connect': 'src/sync/connect.ts',
       'sync-jira': 'src/sync/jira.ts',
       cli: 'src/cli/bin.ts',
+      // Cloudflare fork: separately released remote CLI.
+      agentboard: 'src/cli/agentboard.ts',
       // `@vercel/board/cli`: the CLI for another one to embed, as `vercel board`, without `inspect`
       // or `serve`.
       'cli-embedded': 'src/cli/embedded.ts',
