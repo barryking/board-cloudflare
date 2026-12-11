@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers'
 import { board } from '../src/server/index.default.ts'
 import { inspector } from '../src/inspect/handler.ts'
-import { timingSafeEqual } from 'node:crypto'
+import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { a2 } from '../src/server/a2.ts'
 import { durableStore } from './store.ts'
 import { durableScheduler } from './scheduler.ts'
@@ -12,7 +12,8 @@ interface Env {
   BOARD_URL: string
   AGENT_TOKEN: string
   ASSETS: Fetcher
-  BROWSER_PASSWORD: string
+  ACCESS_ISSUER: string
+  ACCESS_AUD: string
   OWNER_TOKEN: string
 }
 export class PrivateBoard extends DurableObject<Env> {
@@ -38,7 +39,7 @@ export class PrivateBoard extends DurableObject<Env> {
       return null
     },
   })
-  inspect = inspector({ board: this.team, basePath: '' })
+  inspect = inspector({ board: this.team, basePath: '/ui' })
   fetch(request: Request) {
     const path = new URL(request.url).pathname
     return path === '/api/board' || path.startsWith('/api/board/')
@@ -52,11 +53,21 @@ export default {
     const path = new URL(request.url).pathname
     if (path !== '/api/board' && !path.startsWith('/api/board/')) {
       if (new URL(request.url).origin !== new URL(env.BOARD_URL).origin) return new Response('Not found', { status: 404 })
-      const expected = Buffer.from('Basic ' + btoa('owner:' + env.BROWSER_PASSWORD))
-      const supplied = Buffer.from(request.headers.get('Authorization') ?? '')
-      if (!env.BROWSER_PASSWORD || expected.length !== supplied.length || !timingSafeEqual(expected, supplied))
-        return new Response('Sign in to your Board', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Private Board"', 'Cache-Control': 'no-store' } })
-      if (path.endsWith('.js') && !path.startsWith('/board/')) return env.ASSETS.fetch(new Request(request.url))
+      if (path === '/') return Response.redirect(new URL('/ui/', env.BOARD_URL), 302)
+      if (!path.startsWith('/ui/')) return new Response('Not found', { status: 404 })
+      const token = request.headers.get('Cf-Access-Jwt-Assertion')
+      if (!env.ACCESS_ISSUER || !env.ACCESS_AUD || !token)
+        return new Response('Cloudflare Access sign-in required', { status: 403 })
+      try {
+        const issuer = new URL(env.ACCESS_ISSUER).origin
+        const keys = createRemoteJWKSet(new URL('/cdn-cgi/access/certs', issuer))
+        await jwtVerify(token, keys, { issuer, audience: env.ACCESS_AUD, algorithms: ['RS256'], requiredClaims: ['exp'] })
+      } catch {
+        return new Response('Invalid Cloudflare Access session', { status: 403 })
+      }
+      if (['/ui/app.js', '/ui/engine.js', '/ui/sheet-presentation.js'].includes(path)) {
+        return env.ASSETS.fetch(new Request(new URL(path.slice(3), env.BOARD_URL)))
+      }
       return env.BOARDS.get(env.BOARDS.idFromName('personal')).fetch(request)
     }
     // The stock CLI discovers the protocol on the mount root without credentials.
