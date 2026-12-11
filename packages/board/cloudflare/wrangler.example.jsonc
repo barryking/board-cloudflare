@@ -1,7 +1,7 @@
 {
   "name":"private-board",
   "main":"worker.ts",
-  "alias":{"experimental-a2/server":"../node_modules/experimental-a2/dist/server.js"},
+  "alias":{"node:sqlite":"./sqlite-worker.ts","experimental-a2/server":"../node_modules/experimental-a2/dist/server.js"},
   "compatibility_date":"2026-12-01",
   "compatibility_flags":["nodejs_compat"],
   "workers_dev":true,

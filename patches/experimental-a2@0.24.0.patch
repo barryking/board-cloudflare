@@ -1,27 +1,26 @@
 diff --git a/dist/store-sqlite.js b/dist/store-sqlite.js
-index c86bca28d3acec405784b02a47cbe2bfa1dc8828..345c9aad7241324d9415fa58db71608f4eb33813 100644
+index c86bca28d3acec405784b02a47cbe2bfa1dc8828..a7ccdbe9ee95b6bcde6ed3b8d25834ef24078981 100644
 --- a/dist/store-sqlite.js
 +++ b/dist/store-sqlite.js
-@@ -4,7 +4,7 @@ import { a as idempotentReplay, i as idleLogCursor, n as decodeCause, r as decod
+@@ -4,6 +4,7 @@ import { a as idempotentReplay, i as idleLogCursor, n as decodeCause, r as decod
  import { n as SYSTEM_CLOCK, t as RANDOM_IDS } from "./store-N8PXxDAS.js";
  import { dirname, resolve } from "node:path";
  import { mkdirSync } from "node:fs";
--import { DatabaseSync } from "node:sqlite";
-+// Cloudflare port: optionally use a host-provided SQLite connection and transaction runner.
++// Cloudflare port: the Worker supplies its own SQLite connection.
+ import { DatabaseSync } from "node:sqlite";
  //#region src/store-sqlite.ts
  /**
- * experimental-a2/store-sqlite — sqlite store backend (the dev default, `.a2/dev.db`).
-@@ -229,7 +229,8 @@ function sqlite(options = {}) {
+@@ -229,7 +230,8 @@ function sqlite(options = {}) {
  		/* turbopackIgnore: true */
  		path
  	)), { recursive: true });
 -	const db = new DatabaseSync(path);
-+	const db = options.database ?? new (process.getBuiltinModule("node:sqlite").DatabaseSync)(path);
++	const db = options.database ?? new DatabaseSync(path);
 +	if (!options.database) {
  	db.exec("pragma busy_timeout = 5000");
  	setWalJournalMode(db);
  	db.exec("pragma synchronous = normal");
-@@ -237,6 +238,7 @@ function sqlite(options = {}) {
+@@ -237,6 +239,7 @@ function sqlite(options = {}) {
  		db.close();
  		throw new A2Error("STORE_NOT_CONFIGURED", `the sqlite database at '${path}' has the A2 layout from before consumers; delete it, or point the store at a fresh database file`);
  	}
@@ -29,7 +28,7 @@ index c86bca28d3acec405784b02a47cbe2bfa1dc8828..345c9aad7241324d9415fa58db71608f
  	db.exec(SCHEMA);
  	db.prepare("insert into a2_meta (key, value) values ('layout', ?) on conflict (key) do nothing").run(LAYOUT);
  	const insertEvent = db.prepare(`insert into a2_events
-@@ -342,7 +344,7 @@ function sqlite(options = {}) {
+@@ -342,7 +345,7 @@ function sqlite(options = {}) {
  		const cursor = cursorOf(sessionId, cause);
  		if (!cursor || toNumber(cursor.head) !== cause.index || Number(cursor.attempt_count) !== cause.attempt || cursor.failed_at !== null) throw supersededAttemptError(sessionId, cause);
  	};
@@ -38,7 +37,7 @@ index c86bca28d3acec405784b02a47cbe2bfa1dc8828..345c9aad7241324d9415fa58db71608f
  		db.exec("begin immediate");
  		try {
  			const result = fn();
-@@ -354,7 +356,7 @@ function sqlite(options = {}) {
+@@ -354,7 +357,7 @@ function sqlite(options = {}) {
  			} catch {}
  			throw err;
  		}

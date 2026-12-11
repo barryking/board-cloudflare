@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  experimental-a2@0.24.0: 8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84
+  experimental-a2@0.24.0: 89af8bc4bfbf46151e365e3aee00fe251fee3032fe8f6c312d623264c2b43697
 
 importers:
 
@@ -92,7 +92,7 @@ importers:
         version: 4.41.1(ai@7.0.130(zod@4.6.5))(zod@4.6.5)
       experimental-a2:
         specifier: 0.24.0
-        version: 0.24.0(patch_hash=8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0)
+        version: 0.24.0(patch_hash=89af8bc4bfbf46151e365e3aee00fe251fee3032fe8f6c312d623264c2b43697)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0)
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
@@ -4596,7 +4596,7 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  experimental-a2@0.24.0(patch_hash=8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0):
+  experimental-a2@0.24.0(patch_hash=89af8bc4bfbf46151e365e3aee00fe251fee3032fe8f6c312d623264c2b43697)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0):
     optionalDependencies:
       '@upstash/qstash': 2.12.0
       '@vercel/queue': 0.7.0
