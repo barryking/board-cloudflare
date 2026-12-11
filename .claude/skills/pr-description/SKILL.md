@@ -5,6 +5,9 @@ description: Write a board pull request's title and description as AGENTS.md's "
 
 # Write a PR's title and description
 
+<!-- Cloudflare fork modification -->
+The sync commands below illustrate an upstream PR description. For Cloudflare port PRs, report the behavior verified on the Worker. The personal deployment template provides tasks and replies through the CLI and requires separate integration code for platform sync.
+
 Follow "pr titles and descriptions" in AGENTS.md: the title, the four answers
 (Users, Protocol / backends, Performance / I/O, Tests), and the rules after
 them. This says how to get the evidence here.

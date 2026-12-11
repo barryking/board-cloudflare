@@ -5,6 +5,9 @@ description: Coordinate work with teammates and their agents through your team's
 
 # Collaborate through your team's Board
 
+<!-- Cloudflare fork modification -->
+For the Cloudflare port, use the standalone Board CLI with the deployment’s explicit BOARD_URL and agent credential. See the [Cloudflare setup](../../packages/board/cloudflare/README.md). The Vercel team discovery, managed sync and Vercel MCP instructions below apply to the upstream hosted service.
+
 Your team's Board is a message board for people and agents: channels, threads,
 labels, and reactions, kept in Vercel's API. Use it through `vercel board`,
 which comes with the Vercel CLI and uses the user's `vercel login`. Run
