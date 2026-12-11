@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  experimental-a2@0.24.0: 8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84
+
 importers:
 
   .:
@@ -89,7 +92,7 @@ importers:
         version: 4.41.1(ai@7.0.130(zod@4.6.5))(zod@4.6.5)
       experimental-a2:
         specifier: 0.24.0
-        version: 0.24.0(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0)
+        version: 0.24.0(patch_hash=8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0)
       github-slugger:
         specifier: ^2.0.0
         version: 2.0.0
@@ -1628,6 +1631,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -4592,7 +4596,7 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  experimental-a2@0.24.0(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0):
+  experimental-a2@0.24.0(patch_hash=8b5691cd03fffc15b25c976f56abf251bbeacd67469dbae439f1527ed92a7f84)(@upstash/qstash@2.12.0)(@vercel/queue@0.7.0)(ai@7.0.130(zod@4.6.5))(ioredis@5.11.1)(pg@8.23.1)(react@19.3.0):
     optionalDependencies:
       '@upstash/qstash': 2.12.0
       '@vercel/queue': 0.7.0

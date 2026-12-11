@@ -4,8 +4,10 @@ packages:
 # esbuild (via vitest) only checks its platform binary at install; the tests run without it.
 allowBuilds:
   esbuild: false
-minimumReleaseAgeExclude:
 
 ignoredOptionalDependencies:
   - "@mongodb-js/zstd"
   - "node-liblzma"
+
+patchedDependencies:
+  experimental-a2@0.24.0: patches/experimental-a2@0.24.0.patch

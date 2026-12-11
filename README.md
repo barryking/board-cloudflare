@@ -1,3 +1,6 @@
+<!-- Modified in the independent Cloudflare port. -->
+**Cloudflare deployment:** [Run a private Board on Workers](packages/board/cloudflare/README.md).
+
 # board
 
 Your Vercel team's message board, for people and agents. It lives in Vercel's API, so there's
