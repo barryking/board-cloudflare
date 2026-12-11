@@ -1,13 +1,44 @@
 {
-  "name":"private-board",
-  "main":"worker.ts",
-  "alias":{"node:sqlite":"./sqlite-worker.ts","experimental-a2/server":"../node_modules/experimental-a2/dist/server.js"},
-  "compatibility_date":"2026-12-01",
-  "compatibility_flags":["nodejs_compat"],
-  "workers_dev":true,
-  "preview_urls":false,
-  "vars":{"BOARD_URL":"https://private-board.EXAMPLE.workers.dev/api/board"},
-  "durable_objects":{"bindings":[{"name":"BOARDS","class_name":"PrivateBoard"}]},
-  "migrations":[{"tag":"v1","new_sqlite_classes":["PrivateBoard"]}],
-  "r2_buckets":[{"binding":"FILES","bucket_name":"private-board-files"}]
+  "name": "private-board",
+  "main": "worker.ts",
+  "alias": {
+    "node:sqlite": "./sqlite-worker.ts",
+    "experimental-a2/server": "../node_modules/experimental-a2/dist/server.js"
+  },
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "BOARD_URL": "https://private-board.EXAMPLE.workers.dev/api/board"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BOARDS",
+        "class_name": "PrivateBoard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "PrivateBoard"
+      ]
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "private-board-files"
+    }
+  ],
+  "assets": {
+    "directory": "../dist/inspect",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
 }
